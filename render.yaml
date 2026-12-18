@@ -1,0 +1,19 @@
+# Render Blueprint - deploys the FastAPI backend.
+# Render dashboard -> New -> Blueprint -> pick this repository.
+services:
+  - type: web
+    name: autovaluate-api
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1
+      - key: ALLOWED_ORIGINS
+        # Render asks for this when you create the Blueprint: your Vercel URL(s),
+        # comma-separated, no trailing slash, e.g. https://autovaluate.vercel.app
+        sync: false
