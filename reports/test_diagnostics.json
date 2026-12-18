@@ -1,0 +1,61 @@
+{
+  "r2_log_scale": 0.9418742122309217,
+  "largest_error": {
+    "car": "Ferrari GTC4Lusso",
+    "actual": 39500000.0,
+    "predicted": 8509081.95796854,
+    "share_of_squared_error_pct": 90.85504276197693,
+    "brand_in_training": false
+  },
+  "unseen_brand_rows": 2,
+  "unseen_brands": [
+    "Ferrari",
+    "Mercedes-AMG"
+  ],
+  "excluding_unseen_brands": {
+    "MAE": 90523.23307647865,
+    "MSE": 31348192076.806194,
+    "RMSE": 177054.2066057912,
+    "RMSLE": 0.16235060877968052,
+    "R2": 0.9529383822792781,
+    "MAPE": 12.396612996918808,
+    "MdAPE": 9.833560723447828,
+    "Within10pct": 50.73843124384641
+  },
+  "top1pct_removed_subset": {
+    "MAE": 83602.64265949932,
+    "MSE": 19774702067.425728,
+    "RMSE": 140622.55177398014,
+    "RMSLE": 0.161654488068859,
+    "R2": 0.9462535864529803,
+    "MAPE": 12.334947938780717,
+    "MdAPE": 9.759099042407572,
+    "Within10pct": 51.02109139604954
+  },
+  "n_test": 3049,
+  "original_recipe": {
+    "description": "Original notebook recipe retrained on the new training split",
+    "test_full": {
+      "MAE": 121995.02111091751,
+      "MSE": 512367693596.5249,
+      "RMSE": 715798.6403986284,
+      "RMSLE": 0.17766747406464695,
+      "R2": 0.5596482223457508,
+      "MAPE": 12.997866131900846,
+      "MdAPE": 9.992160194174756,
+      "Within10pct": 50.016398819285016
+    },
+    "test_top1pct_removed": {
+      "MAE": 86337.97141519502,
+      "MSE": 22153917635.878166,
+      "RMSE": 148841.92163459247,
+      "RMSLE": 0.16476820808988848,
+      "R2": 0.9397870261263802,
+      "MAPE": 12.670838668434618,
+      "MdAPE": 9.896238095238095,
+      "Within10pct": 50.6193505189153
+    },
+    "n_test_full": 3049,
+    "n_test_filtered": 2987
+  }
+}

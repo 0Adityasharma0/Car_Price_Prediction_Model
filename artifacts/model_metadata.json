@@ -1,0 +1,2445 @@
+{
+  "model_version": "2.0.0",
+  "trained_at": "2026-12-18T12:17:32+00:00",
+  "final_model": "CatBoost (one-hot + target enc.)",
+  "best_params": {
+    "bagging_temperature": 0.5,
+    "depth": 5,
+    "iterations": 1600,
+    "l2_leaf_reg": 10,
+    "learning_rate": 0.056
+  },
+  "objective": {
+    "loss_function": "RMSE"
+  },
+  "target_transform": "log1p / expm1 (TransformedTargetRegressor)",
+  "smearing": {
+    "factor": 1.0124519595039831,
+    "applied": false,
+    "oof_without": {
+      "MAE": 94178.84590273508,
+      "MSE": 53315691902.02381,
+      "RMSE": 230901.90969765454,
+      "RMSLE": 0.16457109627422886,
+      "R2": 0.9248608158427842,
+      "MAPE": 12.477545805596503,
+      "MdAPE": 9.60010381606694,
+      "Within10pct": 51.77531775317753
+    },
+    "oof_with": {
+      "MAE": 94533.99240459163,
+      "MSE": 52801826543.115746,
+      "RMSE": 229786.48033144977,
+      "RMSLE": 0.16511607164580802,
+      "R2": 0.9255850195895153,
+      "MAPE": 12.676209150805553,
+      "MdAPE": 9.650984843276621,
+      "Within10pct": 51.49651496514965
+    }
+  },
+  "features": {
+    "raw_inputs": [
+      "brand",
+      "model",
+      "seller_type",
+      "fuel_type",
+      "transmission_type",
+      "vehicle_age",
+      "km_driven",
+      "mileage",
+      "engine",
+      "max_power",
+      "seats"
+    ],
+    "categorical": [
+      "brand",
+      "model",
+      "seller_type",
+      "fuel_type",
+      "transmission_type"
+    ],
+    "numeric": [
+      "vehicle_age",
+      "km_driven",
+      "mileage",
+      "engine",
+      "max_power",
+      "seats"
+    ],
+    "engineered": [
+      "km_per_year",
+      "bhp_per_litre"
+    ],
+    "uses_model_column": true,
+    "labels": {
+      "brand": "Brand",
+      "model": "Model",
+      "seller_type": "Seller type",
+      "fuel_type": "Fuel type",
+      "transmission_type": "Transmission",
+      "vehicle_age": "Vehicle age",
+      "km_driven": "Kilometres driven",
+      "mileage": "Fuel efficiency",
+      "engine": "Engine size",
+      "max_power": "Max power",
+      "seats": "Seats",
+      "km_per_year": "Usage (km per year)",
+      "bhp_per_litre": "Power per litre"
+    }
+  },
+  "input_schema": {
+    "brand": {
+      "type": "string",
+      "required": true
+    },
+    "model": {
+      "type": "string",
+      "required": false,
+      "note": "Unknown models fall back to brand-level behaviour"
+    },
+    "seller_type": {
+      "type": "string",
+      "required": true,
+      "allowed": [
+        "Dealer",
+        "Individual",
+        "Trustmark Dealer"
+      ]
+    },
+    "fuel_type": {
+      "type": "string",
+      "required": true,
+      "allowed": [
+        "CNG",
+        "Diesel",
+        "Electric",
+        "LPG",
+        "Petrol"
+      ]
+    },
+    "transmission_type": {
+      "type": "string",
+      "required": true,
+      "allowed": [
+        "Automatic",
+        "Manual"
+      ]
+    },
+    "vehicle_age": {
+      "type": "integer",
+      "required": true,
+      "min": 0,
+      "max": 30,
+      "unit": "years"
+    },
+    "km_driven": {
+      "type": "number",
+      "required": true,
+      "min": 0,
+      "max": 1000000,
+      "unit": "km"
+    },
+    "mileage": {
+      "type": "number",
+      "required": false,
+      "min": 3,
+      "max": 40,
+      "unit": "kmpl (km/kg for CNG)"
+    },
+    "engine": {
+      "type": "number",
+      "required": false,
+      "min": 600,
+      "max": 7000,
+      "unit": "cc"
+    },
+    "max_power": {
+      "type": "number",
+      "required": false,
+      "min": 30,
+      "max": 700,
+      "unit": "bhp"
+    },
+    "seats": {
+      "type": "integer",
+      "required": false,
+      "min": 2,
+      "max": 10
+    }
+  },
+  "training_ranges": {
+    "vehicle_age": {
+      "p1": 1.0,
+      "p99": 15.0,
+      "min": 0.0,
+      "max": 29.0
+    },
+    "km_driven": {
+      "p1": 4000.0,
+      "p99": 179340.00000000015,
+      "min": 100.0,
+      "max": 570000.0
+    },
+    "mileage": {
+      "p1": 11.094,
+      "p99": 28.4,
+      "min": 7.5,
+      "max": 33.54
+    },
+    "engine": {
+      "p1": 796.0,
+      "p99": 2993.0,
+      "min": 793.0,
+      "max": 6592.0
+    },
+    "max_power": {
+      "p1": 46.3,
+      "p99": 258.0,
+      "min": 38.4,
+      "max": 626.0
+    },
+    "seats": {
+      "p1": 5.0,
+      "p99": 8.0,
+      "min": 2.0,
+      "max": 9.0
+    }
+  },
+  "options": {
+    "brands": {
+      "Audi": {
+        "count": 154,
+        "models": {
+          "A4": {
+            "count": 75,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 16.55,
+              "engine": 1968.0,
+              "max_power": 147.51,
+              "seats": 5.0
+            }
+          },
+          "A6": {
+            "count": 57,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 17.68,
+              "engine": 1968.0,
+              "max_power": 174.33,
+              "seats": 5.0
+            }
+          },
+          "A8": {
+            "count": 5,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 11.8,
+              "engine": 2967.0,
+              "max_power": 246.7,
+              "seats": 5.0
+            }
+          },
+          "Q7": {
+            "count": 17,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 12.07,
+              "engine": 2967.0,
+              "max_power": 241.4,
+              "seats": 7.0
+            }
+          }
+        }
+      },
+      "BMW": {
+        "count": 346,
+        "models": {
+          "3": {
+            "count": 120,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 18.88,
+              "engine": 1995.0,
+              "max_power": 184.0,
+              "seats": 5.0
+            }
+          },
+          "5": {
+            "count": 97,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 18.12,
+              "engine": 1995.0,
+              "max_power": 190.0,
+              "seats": 5.0
+            }
+          },
+          "6": {
+            "count": 12,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 14.28,
+              "engine": 2993.0,
+              "max_power": 261.4,
+              "seats": 4.0
+            }
+          },
+          "7": {
+            "count": 26,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 16.46,
+              "engine": 2993.0,
+              "max_power": 261.49,
+              "seats": 5.0
+            }
+          },
+          "X1": {
+            "count": 44,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 19.62,
+              "engine": 1995.0,
+              "max_power": 188.0,
+              "seats": 5.0
+            }
+          },
+          "X3": {
+            "count": 19,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 16.09,
+              "engine": 1995.0,
+              "max_power": 184.0,
+              "seats": 5.0
+            }
+          },
+          "X4": {
+            "count": 5,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 16.78,
+              "engine": 1995.0,
+              "max_power": 190.0,
+              "seats": 5.0
+            }
+          },
+          "X5": {
+            "count": 18,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 15.97,
+              "engine": 2993.0,
+              "max_power": 258.0,
+              "seats": 5.0
+            }
+          },
+          "Z4": {
+            "count": 5,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 10.37,
+              "engine": 2979.0,
+              "max_power": 306.0,
+              "seats": 2.0
+            }
+          }
+        }
+      },
+      "Bentley": {
+        "count": 2,
+        "models": {
+          "Continental": {
+            "count": 2,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 9.05,
+              "engine": 5998.0,
+              "max_power": 589.0,
+              "seats": 4.0
+            }
+          }
+        }
+      },
+      "Datsun": {
+        "count": 125,
+        "models": {
+          "GO": {
+            "count": 60,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 19.83,
+              "engine": 1198.0,
+              "max_power": 67.0,
+              "seats": 7.0
+            }
+          },
+          "RediGO": {
+            "count": 57,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 22.7,
+              "engine": 799.0,
+              "max_power": 53.64,
+              "seats": 5.0
+            }
+          },
+          "redi-GO": {
+            "count": 8,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 21.205,
+              "engine": 899.0,
+              "max_power": 60.345,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Force": {
+        "count": 1,
+        "models": {
+          "Gurkha": {
+            "count": 1,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 17.0,
+              "engine": 2596.0,
+              "max_power": 80.8,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Ford": {
+        "count": 650,
+        "models": {
+          "Aspire": {
+            "count": 51,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 25.83,
+              "engine": 1498.0,
+              "max_power": 99.0,
+              "seats": 5.0
+            }
+          },
+          "Ecosport": {
+            "count": 319,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 22.7,
+              "engine": 1498.0,
+              "max_power": 98.96,
+              "seats": 5.0
+            }
+          },
+          "Endeavour": {
+            "count": 37,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 10.91,
+              "engine": 2953.0,
+              "max_power": 158.0,
+              "seats": 7.0
+            }
+          },
+          "Figo": {
+            "count": 218,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 20.0,
+              "engine": 1399.0,
+              "max_power": 68.05,
+              "seats": 5.0
+            }
+          },
+          "Freestyle": {
+            "count": 25,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 19.0,
+              "engine": 1194.0,
+              "max_power": 94.68,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Honda": {
+        "count": 1186,
+        "models": {
+          "Amaze": {
+            "count": 293,
+            "fuel_types": [
+              "CNG",
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 19.5,
+              "engine": 1199.0,
+              "max_power": 88.76,
+              "seats": 5.0
+            }
+          },
+          "CR": {
+            "count": 3,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 12.0,
+              "engine": 2354.0,
+              "max_power": 187.4,
+              "seats": 5.0
+            }
+          },
+          "CR-V": {
+            "count": 23,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 13.1,
+              "engine": 2354.0,
+              "max_power": 152.0,
+              "seats": 5.0
+            }
+          },
+          "City": {
+            "count": 606,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 17.7,
+              "engine": 1497.0,
+              "max_power": 117.3,
+              "seats": 5.0
+            }
+          },
+          "Civic": {
+            "count": 47,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 13.5,
+              "engine": 1799.0,
+              "max_power": 130.0,
+              "seats": 5.0
+            }
+          },
+          "Jazz": {
+            "count": 141,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 18.7,
+              "engine": 1199.0,
+              "max_power": 88.7,
+              "seats": 5.0
+            }
+          },
+          "WR-V": {
+            "count": 73,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 23.7,
+              "engine": 1498.0,
+              "max_power": 97.89,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Hyundai": {
+        "count": 2330,
+        "models": {
+          "Aura": {
+            "count": 1,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 20.5,
+              "engine": 1197.0,
+              "max_power": 81.86,
+              "seats": 5.0
+            }
+          },
+          "Creta": {
+            "count": 258,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 19.67,
+              "engine": 1582.0,
+              "max_power": 121.3,
+              "seats": 5.0
+            }
+          },
+          "Elantra": {
+            "count": 43,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 18.23,
+              "engine": 1582.0,
+              "max_power": 126.24,
+              "seats": 5.0
+            }
+          },
+          "Grand": {
+            "count": 449,
+            "fuel_types": [
+              "CNG",
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 18.9,
+              "engine": 1197.0,
+              "max_power": 81.86,
+              "seats": 5.0
+            }
+          },
+          "Santro": {
+            "count": 107,
+            "fuel_types": [
+              "CNG",
+              "LPG",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 17.92,
+              "engine": 1086.0,
+              "max_power": 62.1,
+              "seats": 5.0
+            }
+          },
+          "Tucson": {
+            "count": 8,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 16.38,
+              "engine": 1995.0,
+              "max_power": 182.46,
+              "seats": 5.0
+            }
+          },
+          "Venue": {
+            "count": 46,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 18.27,
+              "engine": 998.0,
+              "max_power": 118.35,
+              "seats": 5.0
+            }
+          },
+          "Verna": {
+            "count": 393,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 19.1,
+              "engine": 1582.0,
+              "max_power": 121.4,
+              "seats": 5.0
+            }
+          },
+          "i10": {
+            "count": 304,
+            "fuel_types": [
+              "LPG",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 20.36,
+              "engine": 1197.0,
+              "max_power": 78.9,
+              "seats": 5.0
+            }
+          },
+          "i20": {
+            "count": 721,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 18.6,
+              "engine": 1197.0,
+              "max_power": 81.86,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Isuzu": {
+        "count": 8,
+        "models": {
+          "D-Max": {
+            "count": 5,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 12.4,
+              "engine": 2499.0,
+              "max_power": 134.0,
+              "seats": 5.0
+            }
+          },
+          "MUX": {
+            "count": 3,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 13.8,
+              "engine": 2999.0,
+              "max_power": 175.0,
+              "seats": 7.0
+            }
+          }
+        }
+      },
+      "Jaguar": {
+        "count": 49,
+        "models": {
+          "F-PACE": {
+            "count": 3,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 16.38,
+              "engine": 1999.0,
+              "max_power": 177.0,
+              "seats": 5.0
+            }
+          },
+          "XE": {
+            "count": 3,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 13.6,
+              "engine": 1999.0,
+              "max_power": 177.0,
+              "seats": 5.0
+            }
+          },
+          "XF": {
+            "count": 43,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 16.36,
+              "engine": 2179.0,
+              "max_power": 187.7,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Jeep": {
+        "count": 32,
+        "models": {
+          "Compass": {
+            "count": 30,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 17.1,
+              "engine": 1956.0,
+              "max_power": 170.0,
+              "seats": 5.0
+            }
+          },
+          "Wrangler": {
+            "count": 2,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 9.5,
+              "engine": 3604.0,
+              "max_power": 280.0,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Kia": {
+        "count": 25,
+        "models": {
+          "Carnival": {
+            "count": 4,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 14.11,
+              "engine": 2199.0,
+              "max_power": 197.2,
+              "seats": 7.0
+            }
+          },
+          "Seltos": {
+            "count": 21,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 16.8,
+              "engine": 1493.0,
+              "max_power": 113.4,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Land Rover": {
+        "count": 38,
+        "models": {
+          "Rover": {
+            "count": 38,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 12.7,
+              "engine": 2179.0,
+              "max_power": 187.7,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Lexus": {
+        "count": 8,
+        "models": {
+          "ES": {
+            "count": 4,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 22.37,
+              "engine": 2487.0,
+              "max_power": 214.56,
+              "seats": 5.0
+            }
+          },
+          "NX": {
+            "count": 2,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 18.32,
+              "engine": 2499.0,
+              "max_power": 194.3,
+              "seats": 5.0
+            }
+          },
+          "RX": {
+            "count": 2,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 18.8,
+              "engine": 3456.0,
+              "max_power": 258.905,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "MG": {
+        "count": 15,
+        "models": {
+          "Hector": {
+            "count": 15,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 13.96,
+              "engine": 1451.0,
+              "max_power": 141.0,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Mahindra": {
+        "count": 808,
+        "models": {
+          "Alturas": {
+            "count": 3,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 12.05,
+              "engine": 2157.0,
+              "max_power": 178.49,
+              "seats": 7.0
+            }
+          },
+          "Bolero": {
+            "count": 165,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 15.96,
+              "engine": 2523.0,
+              "max_power": 63.0,
+              "seats": 7.0
+            }
+          },
+          "KUV": {
+            "count": 52,
+            "fuel_types": [
+              "CNG",
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 25.32,
+              "engine": 1198.0,
+              "max_power": 77.0,
+              "seats": 6.0
+            }
+          },
+          "KUV100": {
+            "count": 17,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 25.32,
+              "engine": 1198.0,
+              "max_power": 77.0,
+              "seats": 6.0
+            }
+          },
+          "Marazzo": {
+            "count": 20,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 17.3,
+              "engine": 1497.0,
+              "max_power": 121.0,
+              "seats": 7.0
+            }
+          },
+          "Scorpio": {
+            "count": 230,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 15.4,
+              "engine": 2179.0,
+              "max_power": 120.0,
+              "seats": 7.0
+            }
+          },
+          "Thar": {
+            "count": 46,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 16.55,
+              "engine": 2498.0,
+              "max_power": 105.0,
+              "seats": 6.0
+            }
+          },
+          "XUV300": {
+            "count": 12,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 17.0,
+              "engine": 1197.0,
+              "max_power": 110.0,
+              "seats": 5.0
+            }
+          },
+          "XUV500": {
+            "count": 263,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 15.1,
+              "engine": 2179.0,
+              "max_power": 140.0,
+              "seats": 7.0
+            }
+          }
+        }
+      },
+      "Maruti": {
+        "count": 3960,
+        "models": {
+          "Alto": {
+            "count": 643,
+            "fuel_types": [
+              "CNG",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 22.74,
+              "engine": 796.0,
+              "max_power": 47.3,
+              "seats": 5.0
+            }
+          },
+          "Baleno": {
+            "count": 284,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 21.4,
+              "engine": 1197.0,
+              "max_power": 83.1,
+              "seats": 5.0
+            }
+          },
+          "Celerio": {
+            "count": 189,
+            "fuel_types": [
+              "CNG",
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 23.1,
+              "engine": 998.0,
+              "max_power": 67.04,
+              "seats": 5.0
+            }
+          },
+          "Ciaz": {
+            "count": 276,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 26.21,
+              "engine": 1373.0,
+              "max_power": 91.1,
+              "seats": 5.0
+            }
+          },
+          "Dzire LXI": {
+            "count": 2,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 23.26,
+              "engine": 1197.0,
+              "max_power": 88.5,
+              "seats": 5.0
+            }
+          },
+          "Dzire VXI": {
+            "count": 13,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 23.26,
+              "engine": 1197.0,
+              "max_power": 88.5,
+              "seats": 5.0
+            }
+          },
+          "Dzire ZXI": {
+            "count": 4,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 23.26,
+              "engine": 1197.0,
+              "max_power": 88.5,
+              "seats": 5.0
+            }
+          },
+          "Eeco": {
+            "count": 97,
+            "fuel_types": [
+              "CNG",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 15.37,
+              "engine": 1196.0,
+              "max_power": 73.0,
+              "seats": 5.0
+            }
+          },
+          "Ertiga": {
+            "count": 271,
+            "fuel_types": [
+              "CNG",
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 20.77,
+              "engine": 1248.0,
+              "max_power": 88.76,
+              "seats": 7.0
+            }
+          },
+          "Ignis": {
+            "count": 52,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 20.89,
+              "engine": 1197.0,
+              "max_power": 81.8,
+              "seats": 5.0
+            }
+          },
+          "S-Presso": {
+            "count": 11,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 21.7,
+              "engine": 998.0,
+              "max_power": 67.0,
+              "seats": 5.0
+            }
+          },
+          "Swift": {
+            "count": 606,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 22.0,
+              "engine": 1248.0,
+              "max_power": 75.0,
+              "seats": 5.0
+            }
+          },
+          "Swift Dzire": {
+            "count": 719,
+            "fuel_types": [
+              "CNG",
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 21.21,
+              "engine": 1248.0,
+              "max_power": 74.02,
+              "seats": 5.0
+            }
+          },
+          "Vitara": {
+            "count": 220,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 24.3,
+              "engine": 1248.0,
+              "max_power": 88.5,
+              "seats": 5.0
+            }
+          },
+          "Wagon R": {
+            "count": 568,
+            "fuel_types": [
+              "CNG",
+              "LPG",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 20.51,
+              "engine": 998.0,
+              "max_power": 67.04,
+              "seats": 5.0
+            }
+          },
+          "XL6": {
+            "count": 5,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 19.01,
+              "engine": 1462.0,
+              "max_power": 103.2,
+              "seats": 6.0
+            }
+          }
+        }
+      },
+      "Maserati": {
+        "count": 2,
+        "models": {
+          "Ghibli": {
+            "count": 1,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 20.41,
+              "engine": 2987.0,
+              "max_power": 271.0,
+              "seats": 5.0
+            }
+          },
+          "Quattroporte": {
+            "count": 1,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 19.23,
+              "engine": 2987.0,
+              "max_power": 270.88,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Mercedes-Benz": {
+        "count": 259,
+        "models": {
+          "C-Class": {
+            "count": 90,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 14.84,
+              "engine": 2143.0,
+              "max_power": 170.0,
+              "seats": 5.0
+            }
+          },
+          "CLS": {
+            "count": 8,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 19.2,
+              "engine": 2143.0,
+              "max_power": 222.65,
+              "seats": 4.0
+            }
+          },
+          "E-Class": {
+            "count": 93,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 13.0,
+              "engine": 2143.0,
+              "max_power": 203.0,
+              "seats": 5.0
+            }
+          },
+          "GL-Class": {
+            "count": 27,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 11.5,
+              "engine": 2987.0,
+              "max_power": 254.8,
+              "seats": 7.0
+            }
+          },
+          "GLS": {
+            "count": 10,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 11.0,
+              "engine": 2987.0,
+              "max_power": 258.0,
+              "seats": 7.0
+            }
+          },
+          "S-Class": {
+            "count": 31,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 13.5,
+              "engine": 2987.0,
+              "max_power": 282.0,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Mini": {
+        "count": 14,
+        "models": {
+          "Cooper": {
+            "count": 14,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 17.33,
+              "engine": 1998.0,
+              "max_power": 181.0,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Nissan": {
+        "count": 10,
+        "models": {
+          "Kicks": {
+            "count": 8,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 16.810000000000002,
+              "engine": 1461.0,
+              "max_power": 108.0,
+              "seats": 5.0
+            }
+          },
+          "X-Trail": {
+            "count": 2,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 13.855,
+              "engine": 1995.0,
+              "max_power": 147.6,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Porsche": {
+        "count": 17,
+        "models": {
+          "Cayenne": {
+            "count": 14,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 15.15,
+              "engine": 2967.0,
+              "max_power": 240.0,
+              "seats": 5.0
+            }
+          },
+          "Macan": {
+            "count": 1,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 13.6,
+              "engine": 1984.0,
+              "max_power": 252.0,
+              "seats": 5.0
+            }
+          },
+          "Panamera": {
+            "count": 2,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 12.675,
+              "engine": 3886.5,
+              "max_power": 347.15,
+              "seats": 4.0
+            }
+          }
+        }
+      },
+      "Renault": {
+        "count": 421,
+        "models": {
+          "Duster": {
+            "count": 173,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 19.87,
+              "engine": 1461.0,
+              "max_power": 83.8,
+              "seats": 5.0
+            }
+          },
+          "KWID": {
+            "count": 238,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 24.04,
+              "engine": 999.0,
+              "max_power": 67.0,
+              "seats": 5.0
+            }
+          },
+          "Triber": {
+            "count": 10,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 20.0,
+              "engine": 999.0,
+              "max_power": 72.0,
+              "seats": 7.0
+            }
+          }
+        }
+      },
+      "Rolls-Royce": {
+        "count": 1,
+        "models": {
+          "Ghost": {
+            "count": 1,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 10.2,
+              "engine": 6592.0,
+              "max_power": 563.0,
+              "seats": 4.0
+            }
+          }
+        }
+      },
+      "Skoda": {
+        "count": 270,
+        "models": {
+          "Octavia": {
+            "count": 47,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 18.7,
+              "engine": 1896.0,
+              "max_power": 141.0,
+              "seats": 5.0
+            }
+          },
+          "Rapid": {
+            "count": 148,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 20.5,
+              "engine": 1598.0,
+              "max_power": 103.52,
+              "seats": 5.0
+            }
+          },
+          "Superb": {
+            "count": 75,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 13.7,
+              "engine": 1798.0,
+              "max_power": 157.75,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Tata": {
+        "count": 321,
+        "models": {
+          "Altroz": {
+            "count": 1,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 19.05,
+              "engine": 1199.0,
+              "max_power": 84.82,
+              "seats": 5.0
+            }
+          },
+          "Harrier": {
+            "count": 17,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 17.0,
+              "engine": 1956.0,
+              "max_power": 138.1,
+              "seats": 5.0
+            }
+          },
+          "Hexa": {
+            "count": 32,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 17.6,
+              "engine": 2179.0,
+              "max_power": 153.86,
+              "seats": 7.0
+            }
+          },
+          "Nexon": {
+            "count": 65,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 21.5,
+              "engine": 1497.0,
+              "max_power": 108.5,
+              "seats": 5.0
+            }
+          },
+          "Safari": {
+            "count": 65,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 14.0,
+              "engine": 2179.0,
+              "max_power": 138.1,
+              "seats": 7.0
+            }
+          },
+          "Tiago": {
+            "count": 111,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 23.84,
+              "engine": 1199.0,
+              "max_power": 84.0,
+              "seats": 5.0
+            }
+          },
+          "Tigor": {
+            "count": 30,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 20.3,
+              "engine": 1199.0,
+              "max_power": 84.0,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Toyota": {
+        "count": 627,
+        "models": {
+          "Camry": {
+            "count": 28,
+            "fuel_types": [
+              "Electric",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 19.16,
+              "engine": 2494.0,
+              "max_power": 164.7,
+              "seats": 5.0
+            }
+          },
+          "Fortuner": {
+            "count": 156,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 12.55,
+              "engine": 2982.0,
+              "max_power": 169.0,
+              "seats": 7.0
+            }
+          },
+          "Glanza": {
+            "count": 8,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 21.01,
+              "engine": 1197.0,
+              "max_power": 81.8,
+              "seats": 5.0
+            }
+          },
+          "Innova": {
+            "count": 423,
+            "fuel_types": [
+              "CNG",
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 12.99,
+              "engine": 2494.0,
+              "max_power": 102.0,
+              "seats": 7.0
+            }
+          },
+          "Yaris": {
+            "count": 12,
+            "fuel_types": [
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 17.8,
+              "engine": 1496.0,
+              "max_power": 105.5,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Volkswagen": {
+        "count": 499,
+        "models": {
+          "Polo": {
+            "count": 294,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 17.225,
+              "engine": 1199.0,
+              "max_power": 75.0,
+              "seats": 5.0
+            }
+          },
+          "Vento": {
+            "count": 205,
+            "fuel_types": [
+              "Diesel",
+              "Petrol"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 20.54,
+              "engine": 1598.0,
+              "max_power": 103.6,
+              "seats": 5.0
+            }
+          }
+        }
+      },
+      "Volvo": {
+        "count": 17,
+        "models": {
+          "S90": {
+            "count": 4,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 18.0,
+              "engine": 1969.0,
+              "max_power": 190.0,
+              "seats": 5.0
+            }
+          },
+          "XC": {
+            "count": 7,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic",
+              "Manual"
+            ],
+            "typical": {
+              "mileage": 11.1,
+              "engine": 2400.0,
+              "max_power": 200.0,
+              "seats": 7.0
+            }
+          },
+          "XC60": {
+            "count": 4,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 12.95,
+              "engine": 2192.5,
+              "max_power": 198.0,
+              "seats": 5.0
+            }
+          },
+          "XC90": {
+            "count": 2,
+            "fuel_types": [
+              "Diesel"
+            ],
+            "transmissions": [
+              "Automatic"
+            ],
+            "typical": {
+              "mileage": 17.2,
+              "engine": 1969.0,
+              "max_power": 235.0,
+              "seats": 7.0
+            }
+          }
+        }
+      }
+    },
+    "fuel_type": [
+      "CNG",
+      "Diesel",
+      "Electric",
+      "LPG",
+      "Petrol"
+    ],
+    "transmission_type": [
+      "Automatic",
+      "Manual"
+    ],
+    "seller_type": [
+      "Dealer",
+      "Individual",
+      "Trustmark Dealer"
+    ]
+  },
+  "interval": {
+    "method": "Split-conformal (Mondrian by predicted-price band) on out-of-fold log residuals",
+    "level": 0.8,
+    "band_edges_rupees": [
+      0.0,
+      389641.7716388197,
+      556534.5877978986,
+      809625.8477443559,
+      null
+    ],
+    "band_log_halfwidth": [
+      0.23837534422471585,
+      0.1826173779038207,
+      0.16392577118623386,
+      0.1799012409266343
+    ],
+    "global_log_halfwidth": 0.19051149438437953,
+    "oof_coverage_pct": 80.03280032800329,
+    "test_coverage_pct": 80.45260741226632,
+    "test_coverage_global_pct": 79.89504755657593,
+    "test_coverage_by_band_pct": [
+      79.97448979591837,
+      80.10899182561307,
+      82.51001335113484,
+      79.28388746803068
+    ],
+    "median_relative_width_pct": 36.17464268858233,
+    "quantile_regression_oof_coverage_pct": 72.19352193521935,
+    "quantile_regression_median_width_pct": 32.07083805275105
+  },
+  "metrics": {
+    "cv": {
+      "MAE_mean": 94178.84590273508,
+      "MSE_mean": 53315691902.023796,
+      "RMSE_mean": 224304.42628888058,
+      "RMSLE_mean": 0.1645653772004721,
+      "R2_mean": 0.928840270333372,
+      "MAPE_mean": 12.477545805596503,
+      "MdAPE_mean": 9.580752342306557,
+      "Within10pct_mean": 51.77531775317753,
+      "MAE_std": 5317.35556525284,
+      "MSE_std": 31989090876.13914,
+      "RMSE_std": 61270.060482668945,
+      "RMSLE_std": 0.0015339311294211985,
+      "R2_std": 0.020150945529176123,
+      "MAPE_std": 0.25248664956224953,
+      "MdAPE_std": 0.3176732194273901,
+      "Within10pct_std": 1.3346877266418564,
+      "fit_seconds": 2.150731507800265
+    },
+    "test": {
+      "MAE": 100980.50691299149,
+      "MSE": 346706849431.37695,
+      "RMSE": 588818.1802826548,
+      "RMSLE": 0.1646978143720621,
+      "R2": 0.7020245823847031,
+      "MAPE": 12.421122870707718,
+      "MdAPE": 9.84562179830232,
+      "Within10pct": 50.7051492292555
+    },
+    "notes": {
+      "MAE": "Average absolute error in rupees - 'how far off is a typical estimate'.",
+      "MSE": "Mean squared error (rupees squared) - the quantity least-squares models minimise; not interpretable directly.",
+      "RMSE": "Square root of MSE, in rupees - punishes large misses (mostly on expensive cars) more than MAE.",
+      "RMSLE": "RMSE of log(1+price) - a relative error: being Rs 50k off on a Rs 3L car counts like Rs 5L off on a Rs 30L car. Primary selection metric.",
+      "R2": "Share of price variance explained. Unitless; says nothing about rupee error on its own.",
+      "MAPE": "Mean absolute percentage error. Safe here because the cheapest car is Rs 40,000 (no near-zero prices).",
+      "MdAPE": "Median absolute percentage error - the typical relative miss, robust to a few bad cases.",
+      "Within10pct": "Share of cars whose estimate is within +/-10% of the listed price."
+    },
+    "test_diagnostics": {
+      "r2_log_scale": 0.9418742122309217,
+      "largest_error": {
+        "car": "Ferrari GTC4Lusso",
+        "actual": 39500000.0,
+        "predicted": 8509081.95796854,
+        "share_of_squared_error_pct": 90.85504276197693,
+        "brand_in_training": false
+      },
+      "unseen_brand_rows": 2,
+      "unseen_brands": [
+        "Ferrari",
+        "Mercedes-AMG"
+      ],
+      "excluding_unseen_brands": {
+        "MAE": 90523.23307647865,
+        "MSE": 31348192076.806194,
+        "RMSE": 177054.2066057912,
+        "RMSLE": 0.16235060877968052,
+        "R2": 0.9529383822792781,
+        "MAPE": 12.396612996918808,
+        "MdAPE": 9.833560723447828,
+        "Within10pct": 50.73843124384641
+      },
+      "top1pct_removed_subset": {
+        "MAE": 83602.64265949932,
+        "MSE": 19774702067.425728,
+        "RMSE": 140622.55177398014,
+        "RMSLE": 0.161654488068859,
+        "R2": 0.9462535864529803,
+        "MAPE": 12.334947938780717,
+        "MdAPE": 9.759099042407572,
+        "Within10pct": 51.02109139604954
+      },
+      "n_test": 3049,
+      "original_recipe": {
+        "description": "Original notebook recipe retrained on the new training split",
+        "test_full": {
+          "MAE": 121995.02111091751,
+          "MSE": 512367693596.5249,
+          "RMSE": 715798.6403986284,
+          "RMSLE": 0.17766747406464695,
+          "R2": 0.5596482223457508,
+          "MAPE": 12.997866131900846,
+          "MdAPE": 9.992160194174756,
+          "Within10pct": 50.016398819285016
+        },
+        "test_top1pct_removed": {
+          "MAE": 86337.97141519502,
+          "MSE": 22153917635.878166,
+          "RMSE": 148841.92163459247,
+          "RMSLE": 0.16476820808988848,
+          "R2": 0.9397870261263802,
+          "MAPE": 12.670838668434618,
+          "MdAPE": 9.896238095238095,
+          "Within10pct": 50.6193505189153
+        },
+        "n_test_full": 3049,
+        "n_test_filtered": 2987
+      }
+    }
+  },
+  "data": {
+    "file": "data/cardekho_dataset.csv",
+    "sha256": "72481e7f9dbe00166742504d68fa5be466a0f271271c536316e1bf1af96a38b0",
+    "cleaning": {
+      "rows_raw": 15411,
+      "rows_final": 15244,
+      "exact_duplicates_removed": 167,
+      "km_equal_to_price_set_missing": 22,
+      "km_implausible_set_missing": 12,
+      "seats_zero_set_missing": 2,
+      "brand_labels_normalised": {
+        "ISUZU": {
+          "to": "Isuzu",
+          "rows": 2
+        }
+      },
+      "dropped_columns": [
+        "Unnamed: 0",
+        "car_name"
+      ]
+    },
+    "n_train": 12195,
+    "n_test": 3049,
+    "split": "80/20 stratified on price deciles, seed 42",
+    "cv": "5-fold KFold(shuffle=True, random_state=42) on training set"
+  },
+  "selection_rule": "Lowest 5-fold CV RMSLE; if runner-up is within 1% RMSLE and has lower MAE, prefer it.",
+  "fit_seconds": 2.3304133279998496,
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}
