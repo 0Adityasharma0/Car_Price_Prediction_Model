@@ -1,0 +1,17 @@
+# Training + development environment (Python 3.11-3.13).
+# Versions pinned so `python -m src.train` reproduces the saved model.
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+scipy==1.18.1
+xgboost==3.4.1
+catboost==1.2.10
+matplotlib==3.11.2
+joblib==1.6.0
+# API
+fastapi==0.168.3
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+# Tests
+pytest==9.1.1
+httpx==0.29.0
